@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Mark Attendance</h2>
+    <a href="/teacher">Back to Dashboard</a><br><br>
+
+    {% if step == "select" %}
+        <h3>Select a class you are teaching today:</h3>
+        <form method="post">
+            <input type="hidden" name="step" value="select_class">
+            <select name="class" required>
+                <option value="">Select Class...</option>
+                {% for c in classes %}
+                    <option value="{{ c.class }}">{{ c.class }} ({{ c.subject }})</option>
+                {% endfor %}
+            </select>
+            <input type="hidden" name="subject" value="{{ classes[0].subject if classes else '' }}">
+            <button type="submit">Fetch Students</button>
+        </form>
+    {% endif %}
+
+    {% if step == "mark" %}
+        <h3>Marking Attendance for {{ t_class }} - {{ subject }}</h3>
+        <form method="post">
+            <input type="hidden" name="step" value="submit_attendance">
+            <input type="hidden" name="class" value="{{ t_class }}">
+            <input type="hidden" name="subject" value="{{ subject }}">
+            
+            <table border="1">
+                <tr><th>USN</th><th>Name</th><th>Status</th></tr>
+                {% for s in students %}
+                <tr>
+                    <td>
+                        {{ s.usn }}
+                        <input type="hidden" name="usn" value="{{ s.usn }}">
+                    </td>
+                    <td>{{ s.name }}</td>
+                    <td>
+                        <select name="status_{{ s.usn }}">
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table><br>
+            <button type="submit">Submit Attendance</button>
+        </form>
+    {% endif %}
+</body>
+</html>

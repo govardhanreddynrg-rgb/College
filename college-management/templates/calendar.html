@@ -1,0 +1,37 @@
+<h2>Calendar</h2>
+
+<div id="cal"></div>
+
+<script>
+let dates = {{dates|safe}};
+
+let today = new Date();
+let year = today.getFullYear();
+let month = today.getMonth();
+
+let firstDay = new Date(year, month, 1).getDay();
+let days = new Date(year, month+1, 0).getDate();
+
+let html = "<table border=1><tr>";
+
+let week = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+for(let w of week) html += "<th>"+w+"</th>";
+html += "</tr><tr>";
+
+for(let i=0;i<firstDay;i++) html += "<td></td>";
+
+for(let d=1; d<=days; d++){
+    let full = year+"-"+String(month+1).padStart(2,'0')+"-"+String(d).padStart(2,'0');
+
+    if(dates.includes(full))
+        html += "<td style='background:green;color:white'>"+d+"</td>";
+    else
+        html += "<td>"+d+"</td>";
+
+    if((d+firstDay)%7==0) html+="</tr><tr>";
+}
+
+html += "</tr></table>";
+
+document.getElementById("cal").innerHTML = html;
+</script>

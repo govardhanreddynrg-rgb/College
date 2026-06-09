@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Teachers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <a href="/admin" class="btn btn-outline-secondary">&larr; Back to Admin</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Add New Teacher</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" name="action" value="add">
+                        
+                        <label class="form-label mb-0 text-muted small">Teacher Name / Username</label>
+                        <input class="form-control mb-2" name="name" placeholder="e.g. kamal" required>
+                        
+                        <label class="form-label mb-0 text-muted small">Password</label>
+                        <input type="password" class="form-control mb-3" name="password" placeholder="Password" required>
+                        
+                        <label class="form-label mb-0 text-muted small">Mobile Number</label>
+                        <input class="form-control mb-2" name="phone" placeholder="Mobile ID" required>
+                        
+                        <label class="form-label mb-0 text-muted small">Email Address</label>
+                        <input type="email" class="form-control mb-4" name="email" placeholder="Teacher Email" required>
+
+                        <button type="submit" class="btn btn-primary w-100">Save & Send Welcome Email</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Teacher Directory</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th><th>Contact Info</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for t in teachers %}
+                            <tr>
+                                <td><strong>{{ t.name }}</strong></td>
+                                <td style="font-size: 0.85rem;">
+                                    📧 {{ t.email }}<br>
+                                    📞 {{ t.phone }}
+                                </td>
+                                <td>
+                                    <form method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="{{ t.id }}">
+                                        <input type="hidden" name="action" value="delete">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

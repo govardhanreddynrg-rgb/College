@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Edit Timetable Entry</h2>
+    <form method="post">
+        <label>Class:</label><br>
+        <input name="class" value="{{ item.class }}" required><br><br>
+        
+        <label>Date:</label><br>
+        <input type="date" name="date" value="{{ item.date }}" required><br><br>
+        
+        <label>Time:</label><br>
+        <input name="time" value="{{ item.time }}" required><br><br>
+        
+        <label>Subject:</label><br>
+        <input name="subject" value="{{ item.subject }}" required><br><br>
+        
+        <label>Teacher:</label><br>
+        <select name="teacher" required>
+            {% for t in teachers %}
+                <option value="{{ t.name }}" {% if t.name == item.teacher %}selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+        </select><br><br>
+        
+        <button type="submit">Save Changes</button>
+        <a href="/manage_timetable"><button type="button">Cancel</button></a>
+    </form>
+</body>
+</html>
